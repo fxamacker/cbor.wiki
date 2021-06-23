@@ -6,6 +6,12 @@ CBOR is an [Internet Standard](https://en.wikipedia.org/wiki/Internet_Standard)
 
 CBOR is a self-describing format, CBOR doesn't require schemas or code generation.  CBOR specifies and "recommends" [Preferred Serialization](https://www.rfc-editor.org/rfc/rfc8949.html#name-preferred-serialization), which encodes data to the fewest number of bytes.  It also specifies [Core Deterministic Encoding](https://www.rfc-editor.org/rfc/rfc8949.html#name-core-deterministic-encoding), which requires Preferred Serialization and deprecates Canonical CBOR.
 
+## What is fxamacker/cbor?
+
+[fxamacker/cbor](https://github.com/fxamacker/cbor#cbor-library-in-go) is a CBOR codec written in Go.  It has an API often identical to Go's built-in `encoding/json` which makes it easy to use.
+
+fxamacker/cbor is used by Berlin Institute of Health at Charité, Chainlink, ConsenSys, Dapper Labs, Duo Labs (cisco), and others to handle CBOR data.  It has been fuzz-tested since before release 1.0.
+
 ## Can CBOR replace JSON?
 
 JSON's generic data mode is a subset of CBOR's generic data model.  This allows CBOR to replace JSON.  CBOR typically achieves smaller encoded data size and faster speed.
@@ -13,12 +19,6 @@ JSON's generic data mode is a subset of CBOR's generic data model.  This allows 
 For more info about reducing encoded data size, see "Using CBOR in New Protocols" below.
 
 To further reduce encoded data size, you can use [ZStandard](https://en.wikipedia.org/wiki/Zstandard) with a [custom dictionary created from your data (PDF at fnal.gov)](https://indico.fnal.gov/event/15154/contribution/5/material/slides/0.pdf) for best results.
-
-## What is fxamacker/cbor?
-
-[fxamacker/cbor](https://github.com/fxamacker/cbor#cbor-library-in-go) is a CBOR codec written in Go.  It has an API often identical to Go's built-in `encoding/json` which makes it easy to use.
-
-fxamacker/cbor is used by Berlin Institute of Health at Charité, Chainlink, ConsenSys, Dapper Labs, Duo Labs (cisco), and others to handle CBOR data.  It has been fuzz-tested since before release 1.0.
 
 ## Using CBOR in New Protocols
 
