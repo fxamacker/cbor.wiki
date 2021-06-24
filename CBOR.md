@@ -14,7 +14,7 @@ fxamacker/cbor is used by Berlin Institute of Health at Charité, Chainlink, Con
 
 ## Can CBOR replace JSON?
 
-JSON's generic data mode is a subset of CBOR's generic data model.  This allows CBOR to replace JSON.  CBOR typically achieves smaller encoded data size and faster speed.
+JSON's generic data model is a subset of CBOR's generic data model.  This allows CBOR to replace JSON.  CBOR typically achieves smaller encoded data size and faster speed.
 
 For more info about reducing encoded data size, see "Using CBOR in New Protocols" below.
 
