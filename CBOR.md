@@ -27,7 +27,7 @@ It is the responsibility of protocol designers to specify precisely how they wan
 There are many valid encodings allowed in CBOR RFC 8949.  Different CBOR encoders can produce different results while still being compatible with generic decoders.
 
 For example, fxamacker/cbor options for encoding time to CBOR are:
-TimeUnix, TimeUnixMicro, TimeUnixDynamic, TimeRFC3339, and TimeRFC3339Nano.
+`TimeUnix`, `TimeUnixMicro`, `TimeUnixDynamic`, `TimeRFC3339`, and `TimeRFC3339Nano`.
 
 Preferred Serialization (specified in RFC 8949 in Dec 2020) is a good starting point for specifying CBOR encoding settings for new protocols.  Core Deterministic Encoding is another good starting point that is slightly slower because map keys are sorted.
 
@@ -49,4 +49,4 @@ When decoding CBOR data (especially from untrusted sources), Go's `io.LimitReade
 
 If the size of the entire encoded CBOR "message" is known, it may be useful to wrap that encoded message inside a CBOR byte string, because the CBOR byte string includes size in its header.  CBOR Tag 24 (Encoded Data Item) and CBOR Tag 55799 (Self-Described CBOR) may also be useful.  fxamacker/cbor has built-in support for CBOR Tag 55799.
 
-To securely transport CBOR data, consider using a secure channel such as TLS 1.2 or TLS 1.3 with AEAD+PFS ciphers.  Limiting cipher suites to AEAD+PFS can prevent TLS downgrade attacks such as those used by MITM TLS Decryption Boxes.  Security isn't just about secrecy -- you'll want to detect data tampering and prevent denial of service attacks.  I don't consider myself a security expert, so please ask others about TLS, PFS, MITM TLS Decryption Boxes, and related topics if you are interested.
+To securely transport CBOR data, consider using a secure channel such as TLS 1.2 or TLS 1.3 with AEAD+PFS ciphers.  Limiting cipher suites to AEAD+PFS can prevent downgrade attacks.  Ask a security expert for current best practices for handling potentially malicious data or preserving secrecy.
