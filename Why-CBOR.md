@@ -1,5 +1,3 @@
-## Why CBOR?
-
 Some projects using [fxamacker/cbor](https://github.com/fxamacker/cbor) replaced protobuf, encoding/json, or encoding/gob.  For example, by replacing gRPC+protobuf with gRPC+CBOR.
 
 Reasons for using [CBOR](https://en.wikipedia.org/wiki/CBOR) include: 
